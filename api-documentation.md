@@ -1,6 +1,147 @@
 # Protocol Documentation
 <a name="top"></a>
 
+<a name="dcs.proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## dcs.proto
+
+<a name="dcs.Atmosphere"></a>
+
+### Atmosphere
+https://wiki.hoggitworld.com/view/DCS_singleton_atmosphere
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetWind | [GetWindRequest](#dcs.GetWindRequest) | [GetWindResponse](#dcs.GetWindResponse) | https://wiki.hoggitworld.com/view/DCS_func_getWind |
+| GetWindWithTurbulence | [GetWindWithTurbulenceRequest](#dcs.GetWindWithTurbulenceRequest) | [GetWindWithTurbulenceResponse](#dcs.GetWindWithTurbulenceResponse) | https://wiki.hoggitworld.com/view/DCS_func_getWindWithTurbulence |
+| GetTemperatureAndPressure | [GetTemperatureAndPressureRequest](#dcs.GetTemperatureAndPressureRequest) | [GetTemperatureAndPressureResponse](#dcs.GetTemperatureAndPressureResponse) | https://wiki.hoggitworld.com/view/DCS_func_getWindWithTurbulence |
+
+
+<a name="dcs.Coalitions"></a>
+
+### Coalitions
+https://wiki.hoggitworld.com/view/DCS_singleton_coalition
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetPlayers | [GetPlayersRequest](#dcs.GetPlayersRequest) | [GetPlayersResponse](#dcs.GetPlayersResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPlayers |
+| GetGroups | [GetGroupsRequest](#dcs.GetGroupsRequest) | [GetGroupsResponse](#dcs.GetGroupsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getGroups |
+
+
+<a name="dcs.Controllers"></a>
+
+### Controllers
+
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| SetAlarmState | [SetAlarmStateRequest](#dcs.SetAlarmStateRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_option_alarmState |
+
+
+<a name="dcs.Custom"></a>
+
+### Custom
+The Custom service is for APIs that do not map to the &#34;standard library&#34; of DCS APIs provided
+by Eagle Dynamics.
+
+Expect to find APIs here that may be useful for mission frameworks etc.
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| RequestMissionAssignment | [MissionAssignmentRequest](#dcs.MissionAssignmentRequest) | [MissionAssignmentResponse](#dcs.MissionAssignmentResponse) | DCT Function |
+| JoinMission | [MissionJoinRequest](#dcs.MissionJoinRequest) | [MissionJoinResponse](#dcs.MissionJoinResponse) | DCT Function |
+| Eval | [EvalRequest](#dcs.EvalRequest) | [EvalResponse](#dcs.EvalResponse) | Evaluate some Lua inside of the mission and return the result as a JSON string. Disabled by default. |
+
+
+<a name="dcs.Groups"></a>
+
+### Groups
+https://wiki.hoggitworld.com/view/DCS_Class_Group
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetUnits | [group.GetUnitsRequest](#dcs.group.GetUnitsRequest) | [group.GetUnitsResponse](#dcs.group.GetUnitsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getUnits |
+
+
+<a name="dcs.Hook"></a>
+
+### Hook
+APis that are part of the hook environment
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetMissionName | [hook.GetMissionNameRequest](#dcs.hook.GetMissionNameRequest) | [hook.GetMissionNameResponse](#dcs.hook.GetMissionNameResponse) | https://wiki.hoggitworld.com/view/DCS_func_getMissionName |
+| StreamChat | [hook.StreamChatRequest](#dcs.hook.StreamChatRequest) | [hook.ChatMessage](#dcs.hook.ChatMessage) stream | Stream all chat messages. |
+
+
+<a name="dcs.Mission"></a>
+
+### Mission
+Contains the streaming APIs that streaming information out of the DCS server.
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| StreamEvents | [StreamEventsRequest](#dcs.StreamEventsRequest) | [Event](#dcs.Event) stream | Streams DCS game generated Events. See https://wiki.hoggitworld.com/view/Category:Events |
+| StreamUnits | [StreamUnitsRequest](#dcs.StreamUnitsRequest) | [UnitUpdate](#dcs.UnitUpdate) stream | Streams unit updates Provides similar functionality as Tacview but at a much lower update rate so puts less load on the server. Suitable for things like online maps but not as a Tacview replacement. |
+
+<a name="dcs.Timer"></a>
+
+### Timer
+https://wiki.hoggitworld.com/view/DCS_singleton_timer
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetTime | [GetTimeRequest](#dcs.GetTimeRequest) | [GetTimeResponse](#dcs.GetTimeResponse) | https://wiki.hoggitworld.com/view/DCS_func_getTime |
+| GetAbsoluteTime | [GetAbsoluteTimeRequest](#dcs.GetAbsoluteTimeRequest) | [GetAbsoluteTimeResponse](#dcs.GetAbsoluteTimeResponse) | https://wiki.hoggitworld.com/view/DCS_func_getAbsTime |
+| GetTimeZero | [GetTimeZeroRequest](#dcs.GetTimeZeroRequest) | [GetTimeZeroResponse](#dcs.GetTimeZeroResponse) | https://wiki.hoggitworld.com/view/DCS_func_getTime0 |
+
+
+<a name="dcs.Triggers"></a>
+
+### Triggers
+https://wiki.hoggitworld.com/view/DCS_singleton_trigger
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| OutText | [OutTextRequest](#dcs.OutTextRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_outText |
+| OutTextForCoalition | [OutTextForCoalitionRequest](#dcs.OutTextForCoalitionRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_outTextForCoalition |
+| OutTextForGroup | [OutTextForGroupRequest](#dcs.OutTextForGroupRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_outTextForGroup |
+| GetUserFlag | [GetUserFlagRequest](#dcs.GetUserFlagRequest) | [GetUserFlagResponse](#dcs.GetUserFlagResponse) | https://wiki.hoggitworld.com/view/DCS_func_getUserFlag |
+| SetUserFlag | [SetUserFlagRequest](#dcs.SetUserFlagRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_setUserFlag |
+| MarkToAll | [MarkToAllRequest](#dcs.MarkToAllRequest) | [MarkToAllResponse](#dcs.MarkToAllResponse) | https://wiki.hoggitworld.com/view/DCS_func_markToAll |
+| MarkToCoalition | [MarkToCoalitionRequest](#dcs.MarkToCoalitionRequest) | [MarkToCoalitionResponse](#dcs.MarkToCoalitionResponse) | https://wiki.hoggitworld.com/view/DCS_func_markToCoalition |
+| MarkToGroup | [MarkToGroupRequest](#dcs.MarkToGroupRequest) | [MarkToGroupResponse](#dcs.MarkToGroupResponse) | https://wiki.hoggitworld.com/view/DCS_func_markToGroup |
+| RemoveMark | [RemoveMarkRequest](#dcs.RemoveMarkRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_removeMark |
+| Explosion | [ExplosionRequest](#dcs.ExplosionRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_explosion |
+| Smoke | [SmokeRequest](#dcs.SmokeRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_smoke |
+| IlluminationBomb | [IlluminationBombRequest](#dcs.IlluminationBombRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_illuminationBomb |
+| SignalFlare | [SignalFlareRequest](#dcs.SignalFlareRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_signalFlare |
+
+
+<a name="dcs.Units"></a>
+
+### Units
+https://wiki.hoggitworld.com/view/DCS_Class_Unit
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetRadar | [GetRadarRequest](#dcs.GetRadarRequest) | [GetRadarResponse](#dcs.GetRadarResponse) | https://wiki.hoggitworld.com/view/DCS_func_getRadar |
+| GetPosition | [GetUnitPositionRequest](#dcs.GetUnitPositionRequest) | [GetUnitPositionResponse](#dcs.GetUnitPositionResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPoint |
+| GetPlayerName | [GetUnitPlayerNameRequest](#dcs.GetUnitPlayerNameRequest) | [GetUnitPlayerNameResponse](#dcs.GetUnitPlayerNameResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPlayerName |
+| GetUnitDescriptor | [GetUnitDescriptorRequest](#dcs.GetUnitDescriptorRequest) | [GetUnitDescriptorResponse](#dcs.GetUnitDescriptorResponse) |  |
+
+
+<a name="dcs.World"></a>
+
+### World
+https://wiki.hoggitworld.com/view/DCS_singleton_world
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetAirbases | [GetAirbasesRequest](#dcs.GetAirbasesRequest) | [GetAirbasesResponse](#dcs.GetAirbasesResponse) | https://wiki.hoggitworld.com/view/DCS_func_getAirbases |
+| GetMarkPanels | [GetMarkPanelsRequest](#dcs.GetMarkPanelsRequest) | [GetMarkPanelsResponse](#dcs.GetMarkPanelsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getMarkPanels |
+
 <a name="atmosphere.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
@@ -604,180 +745,9 @@ See https://wiki.hoggitworld.com/view/DCS_Class_Object for more information
 | unit_name | [string](#string) |  |  |
 | mission_code | [int32](#int32) |  |  |
 
-
-
-
-
-
 <a name="dcs.MissionJoinResponse"></a>
 
 ### MissionJoinResponse
-
-
-
-
-
-
- 
-
- 
-
- 
-
- 
-
-
-
-<a name="dcs.proto"></a>
-<p align="right"><a href="#top">Top</a></p>
-
-## dcs.proto
-
-
- 
-
- 
-
- 
-
-
-<a name="dcs.Atmosphere"></a>
-
-### Atmosphere
-https://wiki.hoggitworld.com/view/DCS_singleton_atmosphere
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetWind | [GetWindRequest](#dcs.GetWindRequest) | [GetWindResponse](#dcs.GetWindResponse) | https://wiki.hoggitworld.com/view/DCS_func_getWind |
-| GetWindWithTurbulence | [GetWindWithTurbulenceRequest](#dcs.GetWindWithTurbulenceRequest) | [GetWindWithTurbulenceResponse](#dcs.GetWindWithTurbulenceResponse) | https://wiki.hoggitworld.com/view/DCS_func_getWindWithTurbulence |
-| GetTemperatureAndPressure | [GetTemperatureAndPressureRequest](#dcs.GetTemperatureAndPressureRequest) | [GetTemperatureAndPressureResponse](#dcs.GetTemperatureAndPressureResponse) | https://wiki.hoggitworld.com/view/DCS_func_getWindWithTurbulence |
-
-
-<a name="dcs.Coalitions"></a>
-
-### Coalitions
-https://wiki.hoggitworld.com/view/DCS_singleton_coalition
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetPlayers | [GetPlayersRequest](#dcs.GetPlayersRequest) | [GetPlayersResponse](#dcs.GetPlayersResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPlayers |
-| GetGroups | [GetGroupsRequest](#dcs.GetGroupsRequest) | [GetGroupsResponse](#dcs.GetGroupsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getGroups |
-
-
-<a name="dcs.Controllers"></a>
-
-### Controllers
-
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| SetAlarmState | [SetAlarmStateRequest](#dcs.SetAlarmStateRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_option_alarmState |
-
-
-<a name="dcs.Custom"></a>
-
-### Custom
-The Custom service is for APIs that do not map to the &#34;standard library&#34; of DCS APIs provided
-by Eagle Dynamics.
-
-Expect to find APIs here that may be useful for mission frameworks etc.
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| RequestMissionAssignment | [MissionAssignmentRequest](#dcs.MissionAssignmentRequest) | [MissionAssignmentResponse](#dcs.MissionAssignmentResponse) | DCT Function |
-| JoinMission | [MissionJoinRequest](#dcs.MissionJoinRequest) | [MissionJoinResponse](#dcs.MissionJoinResponse) | DCT Function |
-| Eval | [EvalRequest](#dcs.EvalRequest) | [EvalResponse](#dcs.EvalResponse) | Evaluate some Lua inside of the mission and return the result as a JSON string. Disabled by default. |
-
-
-<a name="dcs.Groups"></a>
-
-### Groups
-https://wiki.hoggitworld.com/view/DCS_Class_Group
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetUnits | [group.GetUnitsRequest](#dcs.group.GetUnitsRequest) | [group.GetUnitsResponse](#dcs.group.GetUnitsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getUnits |
-
-
-<a name="dcs.Hook"></a>
-
-### Hook
-APis that are part of the hook environment
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetMissionName | [hook.GetMissionNameRequest](#dcs.hook.GetMissionNameRequest) | [hook.GetMissionNameResponse](#dcs.hook.GetMissionNameResponse) | https://wiki.hoggitworld.com/view/DCS_func_getMissionName |
-| StreamChat | [hook.StreamChatRequest](#dcs.hook.StreamChatRequest) | [hook.ChatMessage](#dcs.hook.ChatMessage) stream | Stream all chat messages. |
-
-
-<a name="dcs.Mission"></a>
-
-### Mission
-Contains the streaming APIs that streaming information out of the DCS server.
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| StreamEvents | [StreamEventsRequest](#dcs.StreamEventsRequest) | [Event](#dcs.Event) stream | Streams DCS game generated Events. See https://wiki.hoggitworld.com/view/Category:Events |
-| StreamUnits | [StreamUnitsRequest](#dcs.StreamUnitsRequest) | [UnitUpdate](#dcs.UnitUpdate) stream | Streams unit updates Provides similar functionality as Tacview but at a much lower update rate so puts less load on the server. Suitable for things like online maps but not as a Tacview replacement. |
-
-
-<a name="dcs.Timer"></a>
-
-### Timer
-https://wiki.hoggitworld.com/view/DCS_singleton_timer
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetTime | [GetTimeRequest](#dcs.GetTimeRequest) | [GetTimeResponse](#dcs.GetTimeResponse) | https://wiki.hoggitworld.com/view/DCS_func_getTime |
-| GetAbsoluteTime | [GetAbsoluteTimeRequest](#dcs.GetAbsoluteTimeRequest) | [GetAbsoluteTimeResponse](#dcs.GetAbsoluteTimeResponse) | https://wiki.hoggitworld.com/view/DCS_func_getAbsTime |
-| GetTimeZero | [GetTimeZeroRequest](#dcs.GetTimeZeroRequest) | [GetTimeZeroResponse](#dcs.GetTimeZeroResponse) | https://wiki.hoggitworld.com/view/DCS_func_getTime0 |
-
-
-<a name="dcs.Triggers"></a>
-
-### Triggers
-https://wiki.hoggitworld.com/view/DCS_singleton_trigger
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| OutText | [OutTextRequest](#dcs.OutTextRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_outText |
-| OutTextForCoalition | [OutTextForCoalitionRequest](#dcs.OutTextForCoalitionRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_outTextForCoalition |
-| OutTextForGroup | [OutTextForGroupRequest](#dcs.OutTextForGroupRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_outTextForGroup |
-| GetUserFlag | [GetUserFlagRequest](#dcs.GetUserFlagRequest) | [GetUserFlagResponse](#dcs.GetUserFlagResponse) | https://wiki.hoggitworld.com/view/DCS_func_getUserFlag |
-| SetUserFlag | [SetUserFlagRequest](#dcs.SetUserFlagRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_setUserFlag |
-| MarkToAll | [MarkToAllRequest](#dcs.MarkToAllRequest) | [MarkToAllResponse](#dcs.MarkToAllResponse) | https://wiki.hoggitworld.com/view/DCS_func_markToAll |
-| MarkToCoalition | [MarkToCoalitionRequest](#dcs.MarkToCoalitionRequest) | [MarkToCoalitionResponse](#dcs.MarkToCoalitionResponse) | https://wiki.hoggitworld.com/view/DCS_func_markToCoalition |
-| MarkToGroup | [MarkToGroupRequest](#dcs.MarkToGroupRequest) | [MarkToGroupResponse](#dcs.MarkToGroupResponse) | https://wiki.hoggitworld.com/view/DCS_func_markToGroup |
-| RemoveMark | [RemoveMarkRequest](#dcs.RemoveMarkRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_removeMark |
-| Explosion | [ExplosionRequest](#dcs.ExplosionRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_explosion |
-| Smoke | [SmokeRequest](#dcs.SmokeRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_smoke |
-| IlluminationBomb | [IlluminationBombRequest](#dcs.IlluminationBombRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_illuminationBomb |
-| SignalFlare | [SignalFlareRequest](#dcs.SignalFlareRequest) | [EmptyResponse](#dcs.EmptyResponse) | https://wiki.hoggitworld.com/view/DCS_func_signalFlare |
-
-
-<a name="dcs.Units"></a>
-
-### Units
-https://wiki.hoggitworld.com/view/DCS_Class_Unit
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetRadar | [GetRadarRequest](#dcs.GetRadarRequest) | [GetRadarResponse](#dcs.GetRadarResponse) | https://wiki.hoggitworld.com/view/DCS_func_getRadar |
-| GetPosition | [GetUnitPositionRequest](#dcs.GetUnitPositionRequest) | [GetUnitPositionResponse](#dcs.GetUnitPositionResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPoint |
-| GetPlayerName | [GetUnitPlayerNameRequest](#dcs.GetUnitPlayerNameRequest) | [GetUnitPlayerNameResponse](#dcs.GetUnitPlayerNameResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPlayerName |
-| GetUnitDescriptor | [GetUnitDescriptorRequest](#dcs.GetUnitDescriptorRequest) | [GetUnitDescriptorResponse](#dcs.GetUnitDescriptorResponse) |  |
-
-
-<a name="dcs.World"></a>
-
-### World
-https://wiki.hoggitworld.com/view/DCS_singleton_world
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetAirbases | [GetAirbasesRequest](#dcs.GetAirbasesRequest) | [GetAirbasesResponse](#dcs.GetAirbasesResponse) | https://wiki.hoggitworld.com/view/DCS_func_getAirbases |
-| GetMarkPanels | [GetMarkPanelsRequest](#dcs.GetMarkPanelsRequest) | [GetMarkPanelsResponse](#dcs.GetMarkPanelsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getMarkPanels |
-
  
 
 
