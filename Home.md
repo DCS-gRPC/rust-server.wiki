@@ -19,6 +19,6 @@ Adding new APIs can be done quite easily by anyone as it is 95% lua code and jus
 
 While we are trying to minimise backwards-incompatible API changes we are not making any guarantees until the server reaches version 1.0.0. while it is in the 0.x version you should be prepared to rebuild the `.protos` and make changes to your code.
 
-## API listing
+## API Documentation
 
 * [API Documentation](api-documentation)
