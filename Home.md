@@ -13,6 +13,10 @@ DCS-gRPC is aimed at scripters, mission makers, application developers and multi
 
 Adding new APIs can be done quite easily by anyone as it is 95% lua code and just a bit of Rust boilerplate code. See [this commit](https://github.com/DCS-gRPC/rust-server/commit/ee984b693ea6fe6f84566df58e69b949c3240a16) for an example.
 
+## Are there any sample applications?
+
+Yes, see the [Sample Applications](Sample-Applications) page
+
 # Documentation
 
 ## Versioning Policy
