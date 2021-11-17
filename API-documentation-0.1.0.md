@@ -1,11 +1,6 @@
 # Protocol Documentation
 <a name="top"></a>
 
-<a name="dcs.proto"></a>
-<p align="right"><a href="#top">Top</a></p>
-
-## dcs.proto
-
 <a name="dcs.Atmosphere"></a>
 
 ### Atmosphere
