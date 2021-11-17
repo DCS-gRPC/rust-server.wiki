@@ -2,8 +2,6 @@
 <a name="top"></a>
 
 <a name="dcs/atmosphere/v0/atmosphere.proto"></a>
-<p align="right"><a href="#top">Top</a></p>
-
 ## dcs/atmosphere/v0/atmosphere.proto
 
 
