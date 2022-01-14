@@ -25,5 +25,6 @@ While we are trying to minimise backwards-incompatible API changes we are not ma
 
 ## API Documentation
 
+* [Version 0.3.0](API-documentation-0.3.0)
 * [Version 0.2.0](API-documentation-0.2.0)
 * [Version 0.1.0](API-documentation-0.1.0)
