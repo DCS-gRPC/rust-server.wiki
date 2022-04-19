@@ -61,7 +61,27 @@ Then the repl executable
 * Delete the `Protos` folder in in the release `Docs\DCS-gRPC` and `Tools\DCS-gRPC` folders if it already exists.
 * Copy the `Protos` folder into the release `Docs\DCS-gRPC` and `Tools\DCS-gRPC` folders.
 
-### Create the documentation files
+### Copy the documentation files
+
+* Copy the `README.md`, `STATUS.md` and `CHANGELOG.md` files from the repo folder to the release `Docs\DCS-gRPC` folder.
+
+### Create and copy the api documentation file
+
+First make sure you have [protoc](https://grpc.io/docs/protoc-installation/) and [protoc-gen-doc.exe](https://github.com/pseudomuto/protoc-gen-doc) executables in your main repo folder.
+
+Then generate the documentation markdown file using the following command. substituting FULL\PATH\TO\REPO with the full path to the location of your repository.
+
+Following is an example invocation on windows. (I am sure there is a better, more succint way of doing this but this works). Make sure to add any __new__ `.proto` files do this command
+
+```
+.\protoc.exe --proto_path=C:\FULL\PATH\TO\REPO\protos --doc_out=doc\ --doc_opt=html,api.html C:\FULL\PATH\TO\REPO\protos\dcs\dcs.proto C:\Users\jeff\source\repos\DCS-g
+RPC\rust-server\protos\dcs\atmosphere\v0\atmosphere.proto C:\FULL\PATH\TO\REPO\protos\dcs\coalition\v0\coalition.proto C:\FULL\PATH\TO\REPO\protos\dcs\common\v0\common.proto C:\FULL\PATH\TO\REPO\pr
+otos\dcs\controller\v0\controller.proto C:\FULL\PATH\TO\REPO\protos\dcs\custom\v0\custom.proto C:\FULL\PATH\TO\REPO\protos\dcs\group\v0\group.proto C:\FULL\PATH\TO\REPO\protos\dcs\hook\v0\hook.prot
+o C:\FULL\PATH\TO\REPO\protos\dcs\mission\v0\mission.proto C:\FULL\PATH\TO\REPO\protos\dcs\timer\v0\timer.proto C:\FULL\PATH\TO\REPO\protos\dcs\trigger\v0\trigger.proto C:\Users\jeff\source\repos\D
+CS-gRPC\rust-server\protos\dcs\unit\v0\unit.proto C:\FULL\PATH\TO\REPO\protos\dcs\world\v0\world.proto
+```
+
+Then copy `doc\api.html` to the release `Docs\DCS-gRPC` folder
 
 ### Copy the sample mission
 
