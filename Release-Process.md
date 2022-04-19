@@ -18,7 +18,7 @@ First we need to update all the files in the git repo for the next release. For 
 
 Create the actual zip that we will upload to the github release and which users will download.
 
-### Create the 
+### Create the directory structure
 
 Create the directory structure for the release that will contain all the files that get copied into the DCS Saved Games folder. If you have a previous release then copying and pasting the previous release is an easy way to do this.
 
@@ -38,7 +38,11 @@ Tools
     Protos
 ```
 
+### Copy the code into the release folder
 
+* Run `cargo build --release` to create the release version of the dcs_grpc.dll file.
+* Copy `dcs_grpc.dll` and `dcs_grpc.pdb` from the `target\release` folder into the release `Mods\tech\DCS-gRPC` folder
+* Copy the contents of the `lua` folder into the release `Scripts` folder.
 
 ## Create a release announcement
 
