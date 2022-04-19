@@ -1,7 +1,10 @@
 * [Home](Home)
   * [Sample Applications](Sample-Applications)
   * [API Documentation](API-Documentation)
-    * [Version 0.3.0](API-Documentation-0.4.0)
+    * [Version 0.5.0](API-Documentation-0.5.0)
+    * [Version 0.4.0](API-Documentation-0.4.0)
     * [Version 0.3.0](API-Documentation-0.3.0)
     * [Version 0.2.0](API-Documentation-0.2.0)
     * [Version 0.1.0](API-Documentation-0.1.0)
+* Developers
+  * [Release Process](Release-Process)
