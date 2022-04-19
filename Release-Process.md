@@ -1,6 +1,6 @@
 # Introduction
 
-Following is the process for creating a release of DCS-gRPC. I am documenting it here for my own purposes since my memory sucks but also so that others know the process so they can create their own releases.
+Following is the process for creating a release of DCS-gRPC. I am documenting it here for my own purposes since my memory sucks but also so that others know the process so they can create their own releases. It can also serve as a guide for automating the release process.
 
 ## Git Repo Version Bump
 
@@ -13,6 +13,32 @@ First we need to update all the files in the git repo for the next release. For 
 * Tag the commit
 * Push to github with `push --tags`
 * Make sure the CI process passes
+
+## Create a release zip
+
+Create the actual zip that we will upload to the github release and which users will download.
+
+### Create the 
+
+Create the directory structure for the release that will contain all the files that get copied into the DCS Saved Games folder. If you have a previous release then copying and pasting the previous release is an easy way to do this.
+
+```
+Docs
+  DCS-gRPC
+    Protos
+Missions
+Mods
+  tech
+    DCS-gRPC
+Scripts
+  DCS-gRPC
+  Hooks
+Tools
+  DCS-gRPC
+    Protos
+```
+
+
 
 ## Create a release announcement
 
