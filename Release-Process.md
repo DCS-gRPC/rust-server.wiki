@@ -56,15 +56,20 @@ Then the repl executable
 * Copy the `dcs-grpc-repl.exe` from `target\release` into the release `Tools\DCS-gRPC` folder.
 * Rename `dcs-grpc-repl.exe` to `repl.exe`
 
-### Copy the Proto files
+### Copy the Proto folders
+
+* Delete the `Protos` folder in in the release `Docs\DCS-gRPC` and `Tools\DCS-gRPC` folders if it already exists.
+* Copy the `Protos` folder into the release `Docs\DCS-gRPC` and `Tools\DCS-gRPC` folders.
 
 ### Create the documentation files
 
 ### Copy the sample mission
 
+Copy the sample mission from a previous release into the `Missions` folder. This almost never changes so is good enough. Committing the sample mission to the repository itself is an option but not one I favour.
 
 ## Create a release announcement
 
 Create the release on Github
 
-* Copy the previous releae announcement
+* Copy the previous release announcement
+* Update the title, version numbers 
