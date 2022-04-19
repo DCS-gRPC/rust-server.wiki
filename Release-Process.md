@@ -2,6 +2,8 @@
 
 Following is the process for creating a release of DCS-gRPC. I am documenting it here for my own purposes since my memory sucks but also so that others know the process so they can create their own releases. It can also serve as a guide for automating the release process.
 
+This is still WIP
+
 ## Git Repo Version Bump
 
 First we need to update all the files in the git repo for the next release. For an example commit with all these changes see [this commit](https://github.com/DCS-gRPC/rust-server/commit/882d36b19d0646b4d8b9e7d1e51a4df9202b4a8e)
