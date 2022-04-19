@@ -3669,6 +3669,188 @@ https://wiki.hoggitworld.com/view/DCS_singleton_world
 
 
 
+<a name="dcs/net/v0/net.proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## dcs/net/v0/net.proto
+
+
+
+<a name="dcs.net.v0.ForcePlayerSlotRequest"></a>
+
+### ForcePlayerSlotRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| player_id | [uint32](#uint32) |  |  |
+| coalition | [dcs.common.v0.Coalition](#dcs.common.v0.Coalition) |  |  |
+| slot_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="dcs.net.v0.ForcePlayerSlotResponse"></a>
+
+### ForcePlayerSlotResponse
+
+
+
+
+
+
+
+<a name="dcs.net.v0.GetPlayersRequest"></a>
+
+### GetPlayersRequest
+
+
+
+
+
+
+
+<a name="dcs.net.v0.GetPlayersResponse"></a>
+
+### GetPlayersResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| players | [GetPlayersResponse.GetPlayerInfo](#dcs.net.v0.GetPlayersResponse.GetPlayerInfo) | repeated | list of all the players connected to the server |
+
+
+
+
+
+
+<a name="dcs.net.v0.GetPlayersResponse.GetPlayerInfo"></a>
+
+### GetPlayersResponse.GetPlayerInfo
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | [uint32](#uint32) |  | the player id |
+| name | [string](#string) |  | player&#39;s online name |
+| coalition | [dcs.common.v0.Coalition](#dcs.common.v0.Coalition) |  | coalition which player is slotted in |
+| slot | [string](#string) |  | the slot identifier |
+| ping | [uint32](#uint32) |  | the ping of the player |
+| remote_address | [string](#string) |  | the connection ip address and port the client has established with the server |
+| ucid | [string](#string) |  | the unique identifier for the player |
+| locale | [string](#string) |  | abbreviated language (locale) e.g. &#34;en&#34; |
+
+
+
+
+
+
+<a name="dcs.net.v0.KickPlayerRequest"></a>
+
+### KickPlayerRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | [uint32](#uint32) |  |  |
+| message | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="dcs.net.v0.KickPlayerResponse"></a>
+
+### KickPlayerResponse
+
+
+
+
+
+
+
+<a name="dcs.net.v0.SendChatRequest"></a>
+
+### SendChatRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| message | [string](#string) |  | the message to send in the chat |
+| coalition | [dcs.common.v0.Coalition](#dcs.common.v0.Coalition) |  | which coalition? DCS only supports ALL or NEUTRAL (only applicable to send_chat) |
+
+
+
+
+
+
+<a name="dcs.net.v0.SendChatResponse"></a>
+
+### SendChatResponse
+
+
+
+
+
+
+
+<a name="dcs.net.v0.SendChatToRequest"></a>
+
+### SendChatToRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| message | [string](#string) |  | the message to send in the chat |
+| target_player_id | [uint32](#uint32) |  | the target player of the direct message |
+
+
+
+
+
+
+<a name="dcs.net.v0.SendChatToResponse"></a>
+
+### SendChatToResponse
+
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+
+<a name="dcs.net.v0.NetService"></a>
+
+### NetService
+
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| SendChatTo | [SendChatToRequest](#dcs.net.v0.SendChatToRequest) | [SendChatToResponse](#dcs.net.v0.SendChatToResponse) | https://wiki.hoggitworld.com/view/DCS_func_send_chat_to |
+| SendChat | [SendChatRequest](#dcs.net.v0.SendChatRequest) | [SendChatResponse](#dcs.net.v0.SendChatResponse) | https://wiki.hoggitworld.com/view/DCS_func_send_chat |
+| GetPlayers | [GetPlayersRequest](#dcs.net.v0.GetPlayersRequest) | [GetPlayersResponse](#dcs.net.v0.GetPlayersResponse) | returns a list of all connected players. https://wiki.hoggitworld.com/view/DCS_func_get_player_info |
+| KickPlayer | [KickPlayerRequest](#dcs.net.v0.KickPlayerRequest) | [KickPlayerResponse](#dcs.net.v0.KickPlayerResponse) | Kick a specified player from the server with a message https://wiki.hoggitworld.com/view/DCS_func_kick |
+| ForcePlayerSlot | [ForcePlayerSlotRequest](#dcs.net.v0.ForcePlayerSlotRequest) | [ForcePlayerSlotResponse](#dcs.net.v0.ForcePlayerSlotResponse) | Force a player into a slot / coalition. To move the player back into spectators, use the following pseudo: `ForcePlayerSlot({ player_id: ..., coalition: NEUTRAL, slot_id: &#34;&#34; })` |
+
+ 
+
+
+
 ## Scalar Value Types
 
 | .proto Type | Notes | C++ | Java | Python | Go | C# | PHP | Ruby |
