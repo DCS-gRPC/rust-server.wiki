@@ -7,9 +7,11 @@ Download [here](https://github.com/DCS-gRPC/Jupiter/releases)
 
 # Custodian
 
-A Discord Bot that allows you to perform DCS server administration using Discord slash commands with parameter auto-completion. 
+A Discord Bot that allows you to perform DCS server administration using Discord slash commands with parameter auto-completion.
 
 ![Custodian Demonstration](https://cdn.discordapp.com/attachments/895700467219308615/980618417843343380/Custodian.gif)
+
+Download [here](https://github.com/DCS-gRPC/Custodian/releases)
 
 # DCScribe
 DCScribe is a program that makes use of the unit streaming ability of DCS-gRPC to stream the position information of units and write them to a PotsgreSQL database. This data in the database can then be used for various purposes such as an online map.
