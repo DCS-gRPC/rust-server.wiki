@@ -559,11 +559,7 @@ https://wiki.hoggitworld.com/view/DCS_singleton_coalition
 | AddStaticObject | [AddStaticObjectRequest](#dcs.coalition.v0.AddStaticObjectRequest) | [AddStaticObjectResponse](#dcs.coalition.v0.AddStaticObjectResponse) | Focussed on statics (linked statics - see `AddLinkedStatic`) https://wiki.hoggitworld.com/view/DCS_func_addStaticObject |
 | AddLinkedStatic | [AddLinkedStaticRequest](#dcs.coalition.v0.AddLinkedStaticRequest) | [AddLinkedStaticResponse](#dcs.coalition.v0.AddLinkedStaticResponse) | Focussed on properties relevant to linked static objects https://wiki.hoggitworld.com/view/DCS_func_addStaticObject |
 | GetGroups | [GetGroupsRequest](#dcs.coalition.v0.GetGroupsRequest) | [GetGroupsResponse](#dcs.coalition.v0.GetGroupsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getGroups |
-| GetBullseye | [GetBullseyeRequest](#dcs.coalition.v0.GetBullseyeRequest) | [GetBullseyeResponse](#dcs.coalition.v0.GetBullseyeResponse) | Get the Bullseye for the coalition
-
-This position is set at mission start and does not change for the duration of the mission.
-
-See https://wiki.hoggitworld.com/view/DCS_func_getMainRefPoint for more details |
+| GetBullseye | [GetBullseyeRequest](#dcs.coalition.v0.GetBullseyeRequest) | [GetBullseyeResponse](#dcs.coalition.v0.GetBullseyeResponse) | Get the Bullseye for the coalition This position is set at mission start and does not change for the duration of the mission. See https://wiki.hoggitworld.com/view/DCS_func_getMainRefPoint for more details |
 | GetPlayerUnits | [GetPlayerUnitsRequest](#dcs.coalition.v0.GetPlayerUnitsRequest) | [GetPlayerUnitsResponse](#dcs.coalition.v0.GetPlayerUnitsResponse) | https://wiki.hoggitworld.com/view/DCS_func_getPlayers |
 
  
