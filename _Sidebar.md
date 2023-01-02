@@ -1,5 +1,5 @@
 * [Home](Home)
-  * [Sample Applications](Sample-Applications)
+  * [Client Applications](Sample-Applications)
   * [API Documentation](API-Documentation)
     * [Version 0.7.0](API-Documentation-0.7.0)
     * [Version 0.6.0](API-Documentation-0.6.0)
