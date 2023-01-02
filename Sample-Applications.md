@@ -5,6 +5,14 @@ Download [here](https://github.com/DCS-gRPC/Jupiter/releases)
 
 ![Jupiter screenshot](https://i.imgur.com/hIGr1pS.png)
 
+# lso
+
+lso saves carrier trap information and optionally allows them to be posted to Discord. This trap information includes LSO comments, a graphical representation of the approach and a Tacview file of the Trap that can be downloaded for closer review.
+
+Download [here](https://github.com/DCS-gRPC/lso/releases)
+
+![image](https://user-images.githubusercontent.com/21911/210190054-6bb2ee76-8c79-477d-97af-64ff865cee54.png)
+
 # Custodian
 
 A Discord Bot that allows you to perform DCS server administration using Discord slash commands with parameter auto-completion.
@@ -28,4 +36,5 @@ Download [here](https://github.com/DCS-gRPC/SimpleAirDefense/releases)
 ![SimpleAirDefense screenshot](https://i.imgur.com/6NQI1VG.png)
 
 # OverlordBot
-OverlordBot already uses DCS-gRPC on the Syria-At-War server to implement the mission request and mission join functionality. It also uses DCS-gRPC to send start-up and shutdown messages into the server. As time goes on more and more functions in OverlordBot will start using DCS-gRPC to make OverlordBot better.
+
+OverlordBot uses DCS-gRPC to get unit information from, and communicate with, DCS servers. It also uses DCS-gRPC for sending start-up and shutdown messages. On some servers it implements custom functionality such as mission management.
