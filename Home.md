@@ -13,9 +13,9 @@ DCS-gRPC is aimed at scripters, mission makers, application developers and multi
 
 Adding new APIs can be done quite easily by anyone as it is 95% lua code and just a bit of Rust boilerplate code. See [this commit](https://github.com/DCS-gRPC/rust-server/commit/ee984b693ea6fe6f84566df58e69b949c3240a16) for an example.
 
-## Are there any sample applications?
+## Are there any existing client applications?
 
-Yes, see the [Sample Applications](Sample-Applications) page
+Yes, see the [Client Applications](Sample-Applications) page
 
 # Documentation
 
@@ -25,7 +25,8 @@ While we are trying to minimise backwards-incompatible API changes we are not ma
 
 ## API Documentation
 
-* [Version 0.5.0](API-documentation-0.6.0)
+* [Version 0.7.0](API-documentation-0.7.0)
+* [Version 0.6.0](API-documentation-0.6.0)
 * [Version 0.5.0](API-documentation-0.5.0)
 * [Version 0.4.0](API-documentation-0.4.0)
 * [Version 0.3.0](API-documentation-0.3.0)
