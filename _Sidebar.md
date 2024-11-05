@@ -1,7 +1,7 @@
 * [Home](Home)
   * [Client Applications](Sample-Applications)
   * [API Documentation](API-Documentation)
-    * [Version 0.8.0](API-Documentation-0.8.1)
+    * [Version 0.8.1](API-Documentation-0.8.1)
     * [Version 0.8.0](API-Documentation-0.8.0)
     * [Version 0.7.0](API-Documentation-0.7.0)
     * [Version 0.6.0](API-Documentation-0.6.0)
