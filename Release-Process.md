@@ -76,21 +76,23 @@ Then generate the documentation markdown file using the following command. subst
 Following is an example invocation on windows. (I am sure there is a better, more succint way of doing this but this works). Make sure to add any __new__ `.proto` files do this command
 
 ```
-.\protoc.exe --proto_path=C:\FULL\PATH\TO\REPO\protos --doc_out=doc\ --doc_opt=html,api.html `
-C:\FULL\PATH\TO\REPO\protos\dcs\dcs.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\atmosphere\v0\atmosphere.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\coalition\v0\coalition.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\common\v0\common.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\controller\v0\controller.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\custom\v0\custom.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\group\v0\group.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\hook\v0\hook.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\mission\v0\mission.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\timer\v0\timer.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\trigger\v0\trigger.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\unit\v0\unit.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\world\v0\world.proto `
-C:\FULL\PATH\TO\REPO\protos\dcs\tts\v0\tts.proto
+.\protoc.exe --proto_path=C:\full\path\to\repo\protos --doc_out=doc\ --doc_opt=html,api.html `
+C:\full\path\to\repo\protos\dcs\dcs.proto `
+C:\full\path\to\repo\protos\dcs\atmosphere\v0\atmosphere.proto `
+C:\full\path\to\repo\protos\dcs\coalition\v0\coalition.proto `
+C:\full\path\to\repo\protos\dcs\common\v0\common.proto `
+C:\full\path\to\repo\protos\dcs\controller\v0\controller.proto `
+C:\full\path\to\repo\protos\dcs\custom\v0\custom.proto `
+C:\full\path\to\repo\protos\dcs\group\v0\group.proto `
+C:\full\path\to\repo\protos\dcs\hook\v0\hook.proto `
+C:\full\path\to\repo\protos\dcs\metadata\v0\metadata.proto `
+C:\full\path\to\repo\protos\dcs\mission\v0\mission.proto `
+C:\full\path\to\repo\protos\dcs\timer\v0\timer.proto `
+C:\full\path\to\repo\protos\dcs\trigger\v0\trigger.proto `
+C:\full\path\to\repo\protos\dcs\unit\v0\unit.proto `
+C:\full\path\to\repo\protos\dcs\world\v0\world.proto `
+C:\full\path\to\repo\protos\dcs\net\v0\net.proto `
+C:\full\path\to\repo\protos\dcs\metadata\v0\metadata.proto 
 
 ```
 
